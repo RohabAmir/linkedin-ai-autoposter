@@ -1,0 +1,72 @@
+name: Daily LinkedIn post
+
+on:
+  schedule:
+    # GitHub cron is UTC. 07:01 UTC = 12:01 PM in UTC+5 (PKT).
+    # Change this line for another time zone, e.g. "31 6 * * *" = 12:01 PM IST (UTC+5:30).
+    - cron: "1 7 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: generate and email a preview, don't post"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # commit data/history.json so topics are never repeated
+
+concurrency:
+  group: daily-linkedin-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Chromium (renders the infographic / carousel)
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Research, write, design, publish, notify
+        env:
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_AUTHOR_URN: ${{ secrets.LINKEDIN_AUTHOR_URN }}
+          LINKEDIN_TOKEN_EXPIRES_AT: ${{ secrets.LINKEDIN_TOKEN_EXPIRES_AT }}
+          LINKEDIN_API_VERSION: ${{ vars.LINKEDIN_API_VERSION }}
+          LINKEDIN_VISIBILITY: ${{ vars.LINKEDIN_VISIBILITY }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: npm start
+
+      - name: Save post history
+        if: success()
+        run: |
+          git config user.name "linkedin-autoposter[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history.json
+          git diff --cached --quiet || git commit -m "chore: log post for $(date -u +%F)"
+          git push
+
+      - name: Upload generated post & visual
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: post-${{ github.run_id }}
+          path: output/
+          retention-days: 30

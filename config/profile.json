@@ -1,0 +1,33 @@
+{
+  "_comment": "Who the agent writes for. Swap this file to run the same pipeline for another person or a company page.",
+  "name": "Rohab Aamir",
+  "profileUrl": "https://www.linkedin.com/in/rohab-aamir2/",
+  "headline": "Full Stack AI Software Engineer",
+  "about": "Full Stack AI Software Engineer building production web apps and AI agents end to end: React/Next.js front ends, Node.js/Python back ends, LLM integrations, RAG, agentic workflows, MCP and automation. Paste your real LinkedIn About section here so topics and tone match it.",
+  "audience": [
+    "technical recruiters and hiring managers hiring AI / full stack engineers",
+    "software engineers learning to ship AI features",
+    "founders and engineering leads evaluating AI tooling"
+  ],
+  "contentPillars": [
+    "AI agents and agentic architectures (MCP, tool use, multi-agent, evals)",
+    "LLM engineering in production (RAG, prompt caching, structured outputs, cost/latency)",
+    "Full stack engineering (Next.js, React, Node.js, TypeScript, Python, APIs, databases)",
+    "Cloud, DevOps and deployment for AI apps (serverless, containers, CI/CD, observability)",
+    "Automation (n8n, workflows, integrations) and developer productivity",
+    "Fresh releases and news from AI labs and developer platforms, explained practically"
+  ],
+  "avoidTopics": [
+    "politics",
+    "religion",
+    "unverified rumours or leaks",
+    "negative posts about named companies or people"
+  ],
+  "preferredSources": [
+    "official documentation",
+    "official engineering blogs and changelogs",
+    "specifications and RFCs",
+    "GitHub repositories of the project"
+  ],
+  "postsPerWeek": 7
+}

@@ -1,0 +1,32 @@
+{
+  "name": "linkedin-ai-autoposter",
+  "version": "1.0.0",
+  "description": "Autonomous AI agent that researches, writes, designs and publishes a daily LinkedIn post, then emails you a review link.",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "dry-run": "tsx src/index.ts --dry-run",
+    "linkedin:auth": "tsx scripts/linkedin-auth.ts",
+    "render:sample": "tsx scripts/render-sample.ts",
+    "typecheck": "tsc --noEmit",
+    "local": "node --env-file=.env --import tsx src/index.ts"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "mermaid": "^13.0.0",
+    "nodemailer": "^10.6.8",
+    "playwright-core": "^1.66.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}
